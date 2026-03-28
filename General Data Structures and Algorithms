@@ -1,0 +1,33 @@
+# #LINEAR SEARCH
+# def LinearSearch(Data, Array):
+#     for i in range(0,len(Array)):
+#         if Array[i] == Data:
+#             return i
+#     return -1
+
+# #BINARY SEARCH
+# def BinarySearch(Data, Array):
+#     low = 0
+#     top = len(Array) - 1
+#     while low <= top:
+#         mid = (low + top) // 2
+#         if Array[mid] == Data:
+#             return mid
+#         elif Data > Array[mid]:
+#             low = mid + 1
+#         else:
+#             top = mid - 1
+#     return -1
+
+#RECURSIVE BINARY SEARCH
+def RBinarySearch(Data, Array, low, top):
+    if low > top:
+        return -1
+    mid = (low + top) // 2
+    if Array[mid] == Data:
+        return mid
+    if Data > Array[mid]:
+        return RBinarySearch(Data, Array, mid+1, top)
+    return RBinarySearch(Data, Array, low, mid-1)
+ 
+print(RBinarySearch(5,sorted([5,0,2,3,4,99,3,4]), 0, 7))
